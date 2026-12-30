@@ -1,0 +1,176 @@
+== assets/bgm/읽어주세요.txt
+배경음 바꾸는 법
+1. 음악 파일(mp3, ogg, m4a, wav)을 이 폴더에 넣는다.
+2. 같은 폴더의 bgm.json을 메모장으로 열고, 원하는 칸의 "" 안에 파일 이름을 적는다.
+   예)  "act1": "봉즈란_테마.mp3",
+3. 게임을 새로고침하면 끝. 비워 둔 칸은 지금의 임시 음악이 계속 나온다.
+
+first 처음 화면(타이틀) / title 메인 화면 / map 길목·보상 화면 / act1~act5 막별 전투 / boss 보스전 / ending 엔딩
+
+
+== assets/font/Galmuri-OFL.txt
+Copyright &copy; 2019–2025 Lee Minseo (quiple@quiple.dev)
+
+This font software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+<https://openfontlicense.org>
+
+# SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+## PREAMBLE
+
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+## DEFINITIONS
+
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+## PERMISSION & CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1. Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2. Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3. No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4. The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5. The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+## TERMINATION
+
+This license becomes null and void if any of the above conditions are
+not met.
+
+## DISCLAIMER
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+== assets/font/글꼴 안내.txt
+Galmuri9.woff2 (갈무리9) : 본문. 제작 Lee Minseo(quiple). SIL Open Font License 1.1, 전문은 Galmuri-OFL.txt. https://noonnu.cc/font_page/800
+SechangGamjeong.woff2 (세창감정체) : 제목, 로고, 이름. 제작 Design 세창. 상업적 이용과 웹폰트/소프트웨어 임베딩 허용, 출처 표기 선택. 서체 파일의 판매, 수정, 무단 재배포는 금지라 원본 파일을 고치지 않고 그대로 쓴다. https://noonnu.cc/font_page/2056
+
+
+== assets/sfx/CREDITS.txt
+효과음 출처 (k_ 는 믹스킷 무료 효과음 라이선스, 나머지는 모두 CC0 1.0. 실제로 녹음한 소리)
+Kenney.nl - Casino Audio 1.1 / Impact Sounds 1.0 / RPG Audio
+https://kenney.nl  ·  http://creativecommons.org/publicdomain/zero/1.0/
+CC0라서 표기 의무는 없지만 감사의 뜻으로 적어 둡니다.
+
+x/ 폴더 (모두 CC0 1.0, OpenGameArt.org 에서 받음)
+s_ 100 CC0 SFX / w_ 100 CC0 metal and wood SFX / b_ 25 CC0 bang/firework SFX / r_ 80 CC0 RPG SFX / c_ 80 CC0 creature SFX
+i_ Sci-Fi SFX / v_ 100 CC0 SFX #2 / f_ breaking, falling, hit SFX / a_ water, splash, slime SFX  - rubberduck
+p_ 37 hits/punches - Independent.nu / g_ RPG Sound Pack - artisticdude / h_ Swishes Sound Pack - artisticdude / m_ magical sounds
+https://opengameart.org  ·  http://creativecommons.org/publicdomain/zero/1.0/
+y_ 성장 화면, 별, 별사탕 소리: Versilian Community Sample Library - Versilian Studios 외 (CC0 1.0, 실제 악기 녹음)
+글로켄슈필, 핸드차임, 모루, 큰북, 셰이커, 마크 트리, 핑거 심벌 등을 골라 자르고 다듬어 썼다.
+https://github.com/sgossner/VCSL  ·  http://creativecommons.org/publicdomain/zero/1.0/
+클리어·패배 음악(bgm/win.mp3, bgm/lose.mp3): 이 게임을 위해 새로 쓴 곡. 악기 소리는 VS Chamber Orchestra: Community Edition 의 녹음 (CC0 1.0, 실제 악기 녹음)
+랭크업 소리(y_lift, y_rk2~5): VS Chamber Orchestra: Community Edition - Versilian Studios, Sam Gossner, Simon Dalzell 외 (CC0 1.0, 실제 악기 녹음)
+하프, 호른, 트럼펫, 팀파니, 심벌에 VCSL 의 트라이앵글과 벨 트리를 얹어 짧은 가락으로 엮었다.
+https://github.com/sgossner/VSCO-2-CE  ·  http://creativecommons.org/publicdomain/zero/1.0/
+ugh/ 폴더: 적의 '으윽' 소리를 넣는 곳. 비어 있으면 x/c_hurt_* 와 x/c_grunt_* 를 임시로 쓴다.
+
+k_ 봉멤, 염소, 적의 소리: Mixkit - Mixkit Sound Effects Free License (CC0 아님)
+게임에 넣어 써도 되고 표기 의무도 없다. 소리 파일만 따로 나눠 주거나 파는 것은 안 된다.
+필요한 부분만 잘라 Ogg Opus 로 바꾸고 다른 녹음과 겹쳐 썼다.
+https://mixkit.co/free-sound-effects/  ·  https://mixkit.co/license/#sfxFree
+이름(믹스킷 번호): angrybee 35, angrymeow 94, arrow 1491, axeplate 2774, baa1 1763, baa2 1771, baa3 1760, baa4 1764, bark 1, beebuzz 1926, bigbee 42, bigpage 1105, bigroar 1970, bigstep 1975, bleat 319, bloodpop 2361, blow 2150, boing 2894, bowlclang 1800, branch 2943, bubble 1317, castiron 3135, choirbell 656, churchbell 619, clink 1993, clockgong 1066, clockwind 1049, crumple 2996, dagger 1487, deepair 2604, devil 413, ding 586, dough 1812, egg 3143, elecbuzz 2594, elecpop 2365, fairy 871, fence 2967, fishdrop 2920, fishflap 2457, fluttercoin 3183, foedeath 3168, gearlock 2858, ghostfire 1340, ghostwind 2623, glassbreak 759, glassclink 2936, grassstep 1922, hornfan 722, ironhit 2980, jumpwater 1180, keys 2838, kickball 2108, kiss 2194, liquid 3000, longpop 2358, magicslice 2793, medblade 2766, meow 91, metalarrow 2769, moneybag 1989, oldshutter 1137, page 1104, paperslice 2384, paperslide 1530, pebbles 1272, poofhit 3082, potlid 1797, pots 1815, prison 201, promise 930, revolver 1674, samurai 2789, seasplash 1198, shutter 1133, snarl 50, soccer 2112, softpunch 2151, sparkle 866, sparks 2598, splash 1311, splat 2889, squeaky 2813, squish 324, swirl 1493, toaster 1821, twig 2945, underboom 1686, vacuum 2608, warcall 2780, warhorn 2289, whimper 468, windrums 555, wings 2697, woodhard 2182, xmasbell 939
+
+
+== assets/sfx/ugh/여기에 녹음 파일을 넣어 주세요.txt
+적이 맞거나 쓰러질 때 나는 "으윽" 소리를 넣는 곳이에요.
+
+1. 녹음한 파일을 이 폴더에 넣어 주세요. (mp3, wav, ogg, m4a 모두 돼요)
+2. 이름은 아무거나 괜찮고, 여러 개 넣으면 돌아가며 나와요. 5개 정도면 자연스러워요.
+3. 게임을 새로 고침하면 바로 바뀌어요.
+
+짧게(0.3~0.8초) 녹음하면 가장 잘 어울려요. 소리 크기와 앞쪽 빈 시간은 게임이 알아서 맞춰요.
+
+
+== vendor/three.LICENSE.txt
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+== 노래
+처음 화면(first.mp3), 메인 화면(title.mp3): Suno 로 만든 곡

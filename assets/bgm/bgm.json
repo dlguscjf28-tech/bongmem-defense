@@ -1,0 +1,22 @@
+{
+  "first": "first.mp3",
+  "title": "title.mp3",
+  "map": "",
+  "act1": "",
+  "act2": "",
+  "act3": "",
+  "act4": "",
+  "act5": "",
+  "boss": "",
+  "ending": "",
+  "win": {
+    "f": "win.mp3",
+    "from": 34.7619,
+    "to": 65.2381
+  },
+  "lose": {
+    "f": "lose.mp3",
+    "from": 32.8,
+    "to": 58.4
+  }
+}
