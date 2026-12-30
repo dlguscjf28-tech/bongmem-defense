@@ -30,6 +30,7 @@ import { devDo, devWin, Show } from './dev.js';
 import { earn, bits } from './stars.js';
 import { UNIT, aims } from './units.js';
 import { setU, skins, fit } from './uikit.js';
+import { plog } from './plog.js';
 const { min, max, floor, abs, PI, round } = Math, $ = id => document.getElementById(id);
 const SND = { knife: 'slash', buzz: 'honey', song: 'note', pop: 'poof' };
 /** 체력 숫자: 4×7 도트에 아래 그림자 */
@@ -62,7 +63,7 @@ class App {
     this.pals = [...L.map(([id, X, Y], i) => ({ id, X, Y, face: X > 480 ? -1 : 1, i })), ...this.pals?.filter(a => a.goat) || GOATS.map((id, i) => ({ id, goat: 1, d: 300 + i * 42, face: -1 }))];
     this.line = first ? null : seats().map((id, i) => { const [X, Y] = SPOT(i); return { id, X, Y, i, u: old && id !== old[i].id ? 0 : undefined }; });
   }
-  start(o) { this.sc.clear(); this.hud.close(); this.o = o; this.hold = this.sel = null; this.res = this.tuned = 0; this.sure = 0; this.S = new Sim({ ...o, team: o.show ? [o.show] : [...Save.team], grow: Save.grow, rank: Save.rank, dev: Save.dev }); this.show = o.show ? new Show(this, this.S, o.show) : 0; this.dr.mood(); if (this.show) this.hud.show(this.S, o.show); else this.hud.open(this.S); this.au.music(ACTS[this.S.ch].song); this.au.muffle(false); this.au.prep('win', 'lose'); setTimeout(() => this.au.prep('boss'), 6000); if (!Save.how && !this.show) this.sc.how(() => { Save.how = 1; store(); }); }
+  start(o) { if (!this.show && this.S && !this.S.over) plog(this.S, 'quit'); this.sc.clear(); this.hud.close(); this.o = o; this.hold = this.sel = null; this.res = this.tuned = 0; this.sure = 0; this.S = new Sim({ ...o, team: o.show ? [o.show] : [...Save.team], grow: Save.grow, rank: Save.rank, dev: Save.dev }); this.show = o.show ? new Show(this, this.S, o.show) : 0; this.dr.mood(); if (this.show) this.hud.show(this.S, o.show); else this.hud.open(this.S); this.au.music(ACTS[this.S.ch].song); this.au.muffle(false); this.au.prep('win', 'lose'); setTimeout(() => this.au.prep('boss'), 6000); if (!Save.how && !this.show) this.sc.how(() => { Save.how = 1; store(); }); }
   /** 구경 무대에서 다른 봉멤으로 바로 바꾼다 */
   restage(id) { this.start({ ...this.o, show: id }); }
   grab(id) { const S = this.S; if (!id || !S) return; this.sel = null; if (this.hold === id) { this.hold = null; this.snd('back', .6); return; } if (!S.left(id)) { this.snd('deny'); this.hud.no(id); return; } this.hold = id; this.snd('draw', .8); }
@@ -83,11 +84,11 @@ class App {
   end() {
     const S = this.S, r = { won: S.won, endless: S.endless, wave: S.endless ? max(0, S.wave - 1) : S.wave, waves: S.waves, gold: 0, star: earn(S), drop: S.candy };
     if (S.endless) { r.best = r.wave > (Save.best[S.map] || 0); if (r.best) Save.best[S.map] = r.wave; r.gold = round(r.wave * 9 + r.wave * r.wave * .25); } else if (S.won) { const k = S.stage + (S.hard ? 'h' : 'n'), had = cleared(S.stage); r.first = !Save.clear[k]; r.gold = reward(S.stage, S.hard, r.first); Save.clear[k] = 1; Save.star[k] = (Save.star[k] || 0) | r.star; r.next = S.stage < 14; if (!had && S.stage % 3 === 2 && S.stage < 14) r.act = S.ch + 1; } else r.gold = round(reward(S.stage, S.hard, 0) * .45 * max(0, S.wave - 1) / S.waves);
-    Save.gold += r.gold; r.candy = r.drop + bits(r.star); Save.candy += r.candy; store(); this.au.muffle(false); this.sc.result(r, S); if (r.act) setTimeout(() => this.snd('recruit'), 900);
+    Save.gold += r.gold; r.candy = r.drop + bits(r.star); Save.candy += r.candy; store(); plog(S, S.won ? 'win' : 'lose'); this.au.muffle(false); this.sc.result(r, S); if (r.act) setTimeout(() => this.snd('recruit'), 900);
   }
   /** 되팔기: 설정에서 켜 두면 한 번 더 눌러야 팔린다 */
   sell() { const s = this.sel; if (!s) return; if (Save.set.sure && this.sure !== s) { this.sure = s; this.snd('ui'); clearTimeout(this.suT); this.suT = setTimeout(() => { this.sure = 0; }, 2600); return; } this.sure = 0; this.S.sell(s); this.sel = null; }
-  leave() { if (this.show) { this.show = 0; this.home(); devWin(this.sc, 'fx'); return; } const S = this.S, a = S && !S.endless ? S.ch : -1, e = S?.endless; store(); this.home(); if (a >= 0) { this.sc.mode(); this.sc.acts(a); } else if (e) { this.sc.mode(); this.sc.arena(); } }
+  leave() { if (this.show) { this.show = 0; this.home(); devWin(this.sc, 'fx'); return; } const S = this.S, a = S && !S.endless ? S.ch : -1, e = S?.endless; if (S && !S.over) plog(S, 'quit'); store(); this.home(); if (a >= 0) { this.sc.mode(); this.sc.acts(a); } else if (e) { this.sc.mode(); this.sc.arena(); } }
   /** 단추 하나하나가 하는 일 */
   act(a, e) {
     if (this.fd) return; const [k, x, y] = a.split(':'), S = this.S, T = this.sc.top; switch (k) {
@@ -118,14 +119,14 @@ class App {
   }
 }
 const nap = s => new Promise(r => setTimeout(r, s * 1000));
-/** 여는 장면: 까만 화면에서 첫 노래가 아주 작게 켜지고, 1초 뒤부터 화면이 천천히 떠오른다. 누르기 전에는 소리를 막는 브라우저에서만 한 번 눌러 달라고 한다 */
+/** 여는 장면: 까만 화면에 미완성 안내가 2.8초 넘게 보이는 동안 첫 노래가 아주 작게 켜지고, 이어서 화면이 천천히 떠오른다. 누르기 전에는 소리를 막는 브라우저에서만 한 번 눌러 달라고 한다 */
 async function opening(e, au, song) {
-  await calm(); if (!song.run && await au.shut()) { e.innerHTML = '<b>화면을 눌러 주세요</b>'; await new Promise(r => { for (const k of ['pointerup', 'keydown']) addEventListener(k, r, { once: true }); }); e.innerHTML = ''; }
+  await calm(); if (!song.run && await au.shut()) { e.insertAdjacentHTML('beforeend', '<b>화면을 눌러 주세요</b>'); await new Promise(r => { for (const k of ['pointerup', 'keydown']) addEventListener(k, r, { once: true }); }); e.querySelector('b').remove(); }
   if (!song.run) song.go();
-  await Promise.race([song.p, nap(5)]); await nap(Math.max(0, 1.1 - (performance.now() - (song.on || performance.now())) / 1000)); e.classList.add('out'); setTimeout(() => { e.remove(); au.prep('title'); }, 3500);
+  await Promise.race([song.p, nap(5)]); await nap(Math.max(0, 1.1 - (performance.now() - (song.on || performance.now())) / 1000)); await nap(Math.max(0, 2.8 - (performance.now() - (e.t0 || 0)) / 1000)); e.classList.add('out'); setTimeout(() => { e.remove(); au.prep('title'); }, 3500);
 }
 async function boot() {
-  const bar = $('load'), au = new Audio(Save.set), song = { go: () => song.run = song.p = au.song1.then(async () => { await au.rise('first', 8); song.on = performance.now(); }) }; au.ready('first'); song.p = au.shut().then(x => { if (!x) return song.go(); }); await Promise.all([document.fonts.load('10px Gal', '봉'), document.fonts.load('10px Sec', '봉')]); const A = await bake(() => { }); fitVP(); setU(); skins(); setMap('gate2'); const g = new Gfx($('cv'), A), v = new View(g, Save.set); new MutationObserver(() => fit($('ui'))).observe($('ui'), { childList: true, subtree: true }); const app = new App(g, v, au); opening(bar, au, song); addEventListener('resize', () => { fitVP(); g.resize(); setU(); fit($('ui')); for (const s of app.sc.st) s.resize?.(); });
+  const bar = $('load'), au = new Audio(Save.set), song = { go: () => song.run = song.p = au.song1.then(async () => { await au.rise('first', 8); song.on = performance.now(); }) }; au.ready('first'); song.p = au.shut().then(x => { if (!x) return song.go(); }); await Promise.all([document.fonts.load('10px Gal', '봉'), document.fonts.load('10px Sec', '봉')]); bar.innerHTML = '<p>아직 미완성 작품입니다.</p>'; bar.t0 = performance.now(); const A = await bake(() => { }); fitVP(); setU(); skins(); setMap('gate2'); const g = new Gfx($('cv'), A), v = new View(g, Save.set); new MutationObserver(() => fit($('ui'))).observe($('ui'), { childList: true, subtree: true }); const app = new App(g, v, au); opening(bar, au, song); addEventListener('resize', () => { fitVP(); g.resize(); setU(); fit($('ui')); for (const s of app.sc.st) s.resize?.(); });
   let last = 0; const loop = n => { requestAnimationFrame(loop); const dt = min(.05, (n - last) / 1000 || .016); last = n; if (!globalThis.G.stop) app.frame(dt, n / 1000); }; globalThis.G = { g, v, app, frame: (d, t) => app.frame(d, t), stop: 0, save: Save, set t(x) { app.dr.t = x; } }; requestAnimationFrame(loop);
 }
 boot().catch(e => { console.error(e); $('load').textContent = '오류: ' + e.message; });

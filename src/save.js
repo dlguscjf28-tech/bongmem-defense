@@ -9,8 +9,8 @@ const BASE = ['haetnyang', 'nezumi', 'bongsik', 'qupi', 'songpan', 'gekos', 'cec
 /** 성장: 이름, 아이콘, 한 단계의 값, 가장 높은 단계, 설명 */
 export const GROW = { atk: ['봉멤 공격력', 'fist', '+3%', 10, '모든 봉멤이 더 세게 때려요.'], hp: ['길 위 체력', 'shield', '+5%', 10, '길 위에 서는 봉멤이 더 튼튼해져요.'], coin: ['시작 코인', 'coin', '+12', 10, '코인을 더 가지고 시작해요.'], wal: ['코인 속도', 'pig', '+3%', 10, '코인이 더 빨리 모여요.'], orb: ['덩어리 체력', 'heart', '+60', 10, '덩어리가 더 오래 버텨요.'], hero: ['고봉', 'crown', '+6%', 10, '고봉의 공격과 대행진이 세지고 체력도 늘어요.'] };
 export const price = lv => 60 + lv * 45 + lv * lv * 5;
-/** 설정: 소리(all 전체, bgm 배경음, sfx 전투, ui 버튼, mute 끄기, blur 창을 벗어나면 끄기) · 화면(shake 흔들림, flash 번쩍임, num 피해 숫자 0 없음 1 치명타만 2 모두, hpn 체력 숫자, say 스킬 이름) · 편의(auto 웨이브 자동, slow 놓을 때 느리게, ap 자동 멈춤, sure 되팔기 전에 묻기) */
-export const SET = { all: 1, bgm: .45, sfx: .7, ui: .6, mute: 0, blur: 1, shake: 1, flash: 1, num: 2, hpn: 1, say: 1, auto: 0, slow: 1, ap: 1, sure: 1 };
+/** 설정: 소리(all 전체, bgm 배경음, sfx 전투, ui 버튼, mute 끄기, blur 창을 벗어나면 끄기) · 화면(shake 흔들림, flash 번쩍임, num 피해 숫자 0 없음 1 치명타만 2 모두, hpn 체력 숫자, say 스킬 이름) · 편의(auto 웨이브 자동, slow 놓을 때 느리게, ap 자동 멈춤, sure 되팔기 전에 묻기, log 익명 플레이 기록 보내기) */
+export const SET = { all: 1, bgm: .45, sfx: .7, ui: .6, mute: 0, blur: 1, shake: 1, flash: 1, num: 2, hpn: 1, say: 1, auto: 0, slow: 1, ap: 1, sure: 1, log: 1 };
 const D = { v: 4, clear: {}, star: {}, best: {}, team: [...BASE], gold: 0, candy: 0, grow: {}, rank: {}, fav: 'gobong', set: { ...SET }, spd: 1 };
 /** 개발자 모드: on 켜짐, free 모두 공짜, cool 기다림 없음, many 배치 수 제한 없음, orb 덩어리 무적, mem 봉멤 무적, stop 적 멈추기 */
 export const DEV = { on: 0, free: 1, cool: 1, many: 1, orb: 0, mem: 0, stop: 0 };
